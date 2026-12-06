@@ -38,7 +38,7 @@
 <h1>Privacy policy</h1>
 <p class="updated"><a href="/">Kete</a> · last updated 6 December 2026</p>
 
-<p>Kete, which used to be called Travel Kitty, is a shared travel expense app. You keep track of what a trip
+<p>Kete, which used to be called Travel Kitty, is a shared expense app. You keep track of shared
 costs, on your own or with other people, and Kete works out who owes
 what. This page sets out exactly what we store, where it goes, and how to get
 rid of it.</p>
@@ -64,17 +64,17 @@ used</a>.</p>
 <table>
   <tr><th>Data</th><th>Why</th></tr>
   <tr><td>Email address</td><td>It identifies your account, and it&rsquo;s how you sign in and reset your password. If you sign in with Google, it comes from your Google account.</td></tr>
-  <tr><td>Display name</td><td>Shown to the other people on trips you share, so they can see who paid.</td></tr>
-  <tr><td>Avatar colour</td><td>A colour you choose, so people are easy to tell apart in the list of travellers.</td></tr>
-  <tr><td>Trips</td><td>Name, dates, budget, currency, and a cover photo if you add one. A cover photo is uploaded and shared with the trip on both plans.</td></tr>
+  <tr><td>Display name</td><td>Shown to the other people in groups you share, so they can see who paid.</td></tr>
+  <tr><td>Avatar colour</td><td>A colour you choose, so people are easy to tell apart in the list of members.</td></tr>
+  <tr><td>Groups</td><td>Name, dates, budget, currency, and a cover photo if you add one. A cover photo is uploaded and shared with the group on both plans.</td></tr>
   <tr><td>Expenses</td><td>Amount, currency, exchange rate, category, description, date, who paid, and who it&rsquo;s split between.</td></tr>
-  <tr><td>Place photos</td><td>Optional. Only if you take or attach one. On Free, it stays on your phone and nobody else sees it. On Premium, it&rsquo;s uploaded and shared with everyone on the trip.</td></tr>
+  <tr><td>Place photos</td><td>Optional. Only if you take or attach one. On Free, it stays on your phone and nobody else sees it. On Premium, it&rsquo;s uploaded and shared with everyone in the group.</td></tr>
   <tr><td>Receipts</td><td>Optional. Only if you scan one. Kept with the expense, and private to you.</td></tr>
   <tr><td>Receipt scan count</td><td>How many receipts you&rsquo;ve scanned, so we can apply your allowance. We also keep a fingerprint of each recent image, so scanning the same receipt twice counts once. The fingerprint can&rsquo;t be turned back into the image.</td></tr>
   <tr><td>Expense locations</td><td>Optional. Only if you pin one on the map. Stored as coordinates and, where there is one, a place name.</td></tr>
   <tr><td>Place search count</td><td>Premium only. How many places you&rsquo;ve picked from place search this month, so we can apply the monthly allowance. It&rsquo;s just a number for each month: not what you searched for, and not where.</td></tr>
-  <tr><td>Top-ups and settlements</td><td>Amounts, notes and dates you enter to adjust or settle a trip&rsquo;s balance.</td></tr>
-  <tr><td>Join requests</td><td>When you request to join a trip with an invite link, the trip&rsquo;s owner sees your name and email address, so they can check it&rsquo;s you. We delete both from the request as soon as it&rsquo;s approved, declined or cancelled. If nobody answers, we delete them after about 30 days.</td></tr>
+  <tr><td>Top-ups and settlements</td><td>Amounts, notes and dates you enter to adjust or settle a group&rsquo;s balance.</td></tr>
+  <tr><td>Join requests</td><td>When you request to join a group with an invite link, the group&rsquo;s owner sees your name and email address, so they can check it&rsquo;s you. We delete both from the request as soon as it&rsquo;s approved, declined or cancelled. If nobody answers, we delete them after about 30 days.</td></tr>
 </table>
 
 <p>Kete does <strong>not</strong> collect your contacts, your
@@ -99,15 +99,15 @@ you are, it sends the point the map is showing instead. See
 map, and nothing is sent on the Free plan.</p>
 
 <h2>Who else can see it</h2>
-<p>The people on the same trip. That&rsquo;s the point of Kete. Once
-someone joins your trip, they can see that trip&rsquo;s expenses, amounts,
+<p>The people in the same group. That&rsquo;s the point of Kete. Once
+someone joins your group, they can see that group&rsquo;s expenses, amounts,
 descriptions, categories, pinned locations and cover photo, plus your display
 name and avatar colour. On Premium, they also see your place photos. On Free,
 those stay on your phone.</p>
-<p>They can&rsquo;t see your email address, your other trips, or anything else
+<p>They can&rsquo;t see your email address, your other groups, or anything else
 about your account. They can&rsquo;t see a receipt you scan either: it&rsquo;s
 private to you, even though the expense it belongs to is shared.</p>
-<p>The one exception is a request to join a trip. Until the trip&rsquo;s owner
+<p>The one exception is a request to join a group. Until the group&rsquo;s owner
 answers it, the owner sees your email address, so they can check it&rsquo;s you.</p>
 
 <h2>Where it&rsquo;s stored</h2>
@@ -122,15 +122,15 @@ Americas and Europe.</p>
 in its own data centres, and we can&rsquo;t choose where, so they may be
 outside the United States.</p>
 <p>If you sign in at <a href="https://view.travelkitty.nz">view.travelkitty.nz</a>,
-your browser also keeps a copy of the trips you&rsquo;re on, and the expenses
+your browser also keeps a copy of the groups you&rsquo;re in, and the expenses
 of any you open. Signing out
 doesn&rsquo;t clear that copy, so on a computer you share, use a private
 window.</p>
 <p>In detail:</p>
 <ul>
   <li><strong>Firebase Authentication</strong>: your email address and sign-in details. Google holds passwords in hashed (scrambled) form, and we never see them.</li>
-  <li><strong>Cloud Firestore</strong>: trips, expenses, categories, balances.</li>
-  <li><strong>Cloud Storage</strong>: trip cover photos, and on Premium, place photos and backed-up receipts.</li>
+  <li><strong>Cloud Firestore</strong>: groups, expenses, categories, balances.</li>
+  <li><strong>Cloud Storage</strong>: group cover photos, and on Premium, place photos and backed-up receipts.</li>
   <li><strong>Firebase App Check</strong>: checks that requests come from the real app rather than a script.</li>
 </ul>
 <p>Google handles this data for us as a service provider. How it does that is
@@ -142,24 +142,24 @@ stored there. See &ldquo;Other services Kete uses&rdquo; below.</p>
 
 <h2>Other services Kete uses</h2>
 <ul>
-  <li><strong>Google Maps</strong>: Google Maps draws the maps. When you open one, it contacts Google to fetch the map. That means Google sees your device&rsquo;s IP address and which part of the world you&rsquo;re looking at, and it receives information about that use under its own <a href="https://policies.google.com/privacy">privacy policy</a>. No account details, expense amounts or trip details are sent. Google&rsquo;s own &ldquo;show my location&rdquo; layer is turned off in Kete, so Google Maps isn&rsquo;t given where you are. The <strong>Use my current location</strong> button asks your phone instead. That position stays on your phone unless you save the pin or search for a place by name (next item).</li>
-  <li id="places"><strong>Google Places</strong>: only on Premium, and only when you type in <em>Place name</em> while pinning an expense. What you type is sent to Google with where you are, or the point the map is showing, so Google can suggest places nearby. When you pick one, Kete asks Google exactly where it is. Google receives this under its own <a href="https://policies.google.com/privacy">privacy policy</a>. No account details, expense amounts or trip details are sent.</li>
-  <li><strong>Exchange rates</strong>: when an expense is in a different currency from the trip&rsquo;s, Kete gets a rate from a public exchange-rate service. The request holds only the currency codes: no personal details and no amounts.</li>
+  <li><strong>Google Maps</strong>: Google Maps draws the maps. When you open one, it contacts Google to fetch the map. That means Google sees your device&rsquo;s IP address and which part of the world you&rsquo;re looking at, and it receives information about that use under its own <a href="https://policies.google.com/privacy">privacy policy</a>. No account details, expense amounts or group details are sent. Google&rsquo;s own &ldquo;show my location&rdquo; layer is turned off in Kete, so Google Maps isn&rsquo;t given where you are. The <strong>Use my current location</strong> button asks your phone instead. That position stays on your phone unless you save the pin or search for a place by name (next item).</li>
+  <li id="places"><strong>Google Places</strong>: only on Premium, and only when you type in <em>Place name</em> while pinning an expense. What you type is sent to Google with where you are, or the point the map is showing, so Google can suggest places nearby. When you pick one, Kete asks Google exactly where it is. Google receives this under its own <a href="https://policies.google.com/privacy">privacy policy</a>. No account details, expense amounts or group details are sent.</li>
+  <li><strong>Exchange rates</strong>: when an expense is in a different currency from the group&rsquo;s, Kete gets a rate from a public exchange-rate service. The request holds only the currency codes: no personal details and no amounts.</li>
   <li><strong>Akahu</strong>: only if you set it up yourself. Akahu is a New Zealand service that links apps to banks. See <a href="#banks">Connecting your own bank through Akahu</a> below.</li>
   <li><strong>Google Cloud (Gemini)</strong>: for two things only. When you scan a receipt, on either plan, the photo of it is sent to be read; see <a href="#receipts">Scanning a receipt</a> below. When you import transactions through Akahu on Premium, a list of shop names is sent so we can work out what kind of business each one is; see <a href="#categorising">Sorting imported transactions</a> below. Each section sets out what is sent and what isn&rsquo;t.</li>
-  <li><strong>Firebase Crashlytics</strong>: when Kete crashes or hits an error it couldn&rsquo;t handle, it sends a report so we can find and fix the problem. The report holds the technical details of what went wrong: where in the code it failed (the stack trace), the type of device, the version of Android and of Kete, and how long it had been running. It also carries an installation ID, which the app makes itself. It isn&rsquo;t your account, your email address or anything you typed. <strong>Your trips, expenses, amounts, photos and pinned locations aren&rsquo;t in a crash report.</strong> Reports are sent automatically, and for now there&rsquo;s no way to turn them off inside the app. If you&rsquo;d rather not send them, that&rsquo;s a reason not to install it, and one we&rsquo;d like to hear about at the address above.</li>
-  <li><strong>Google Analytics for Firebase</strong>: off unless you say yes. If you do, Kete sends Google counts of what&rsquo;s done in the app, never your name, email address or what&rsquo;s in your trips; see <a href="#analytics">Counting how the app is used</a>.</li>
+  <li><strong>Firebase Crashlytics</strong>: when Kete crashes or hits an error it couldn&rsquo;t handle, it sends a report so we can find and fix the problem. The report holds the technical details of what went wrong: where in the code it failed (the stack trace), the type of device, the version of Android and of Kete, and how long it had been running. It also carries an installation ID, which the app makes itself. It isn&rsquo;t your account, your email address or anything you typed. <strong>Your groups, expenses, amounts, photos and pinned locations aren&rsquo;t in a crash report.</strong> Reports are sent automatically, and for now there&rsquo;s no way to turn them off inside the app. If you&rsquo;d rather not send them, that&rsquo;s a reason not to install it, and one we&rsquo;d like to hear about at the address above.</li>
+  <li><strong>Google Analytics for Firebase</strong>: off unless you say yes. If you do, Kete sends Google counts of what&rsquo;s done in the app, never your name, email address or what&rsquo;s in your groups; see <a href="#analytics">Counting how the app is used</a>.</li>
 </ul>
 
 <h2 id="analytics">Counting how the app is used (Google Analytics)</h2>
-<p>This is off unless you say yes. Kete asks once, on My trips, and
+<p>This is off unless you say yes. Kete asks once, on My groups, and
 asks again if you reinstall it or move to a new phone. You can change your
 answer any time in <strong>Settings → Share usage data to help improve
 Kete</strong>.</p>
 
 <p>If you say yes, Kete tells Google when you do certain things in the
-app: start a trip, add an expense, share or open an invite link, ask to join a
-trip or answer a request, import from your bank, or sign in. Google also
+app: create a group, add an expense, share or open an invite link, ask to join a
+group or answer a request, import from your bank, or sign in. Google also
 records when the app is open and for how long, the versions of Kete and
 Android, your phone&rsquo;s model, and a rough location it works out from your
 IP address, such as your city or region, not your exact position. If you buy
@@ -168,11 +168,11 @@ Play, and no card or billing details are involved. Each installation of Kete get
 one.</p>
 
 <p><strong>We never send your name, your email address or what&rsquo;s in your
-trips: no amounts, descriptions, places, photos or who&rsquo;s on
+groups: no amounts, descriptions, places, photos or who&rsquo;s in
 them.</strong> There&rsquo;s no advertising identifier and no advertising.</p>
 
 <p>Google keeps the detailed records for two months. Our reports show only
-totals, such as how many trips were started in a week, and can go back
+totals, such as how many groups were created in a week, and can go back
 further. The records aren&rsquo;t linked to your account, so deleting your
 account doesn&rsquo;t delete them; they expire on their own. Google handles
 this for us as a service provider, and sharing with Google&rsquo;s other
@@ -206,20 +206,20 @@ in.</strong> When you import, your phone asks Akahu directly for the settled
 transactions on the accounts you ticked, for the dates shown. Your balances and
 account numbers aren&rsquo;t saved.</p>
 
-<p>Importing adds those transactions to the trip you imported them into, as
+<p>Importing adds those transactions to the group you imported them into, as
 expenses or as money in. Each one holds the date, the amount, the currency and
 the bank&rsquo;s description, along with Akahu&rsquo;s own reference for the
-transaction and the account. <strong>Everyone on that trip can see it, like any
+transaction and the account. <strong>Everyone in that group can see it, like any
 other expense.</strong></p>
 <p>Where the bank gives the account number of whoever paid you, we keep a
 fingerprint of that number, never the number itself, so Kete can
-recognise the same payer next time. If you delete an imported expense, the trip
+recognise the same payer next time. If you delete an imported expense, the group
 keeps Akahu&rsquo;s reference for it, so the next import doesn&rsquo;t bring it
 back. Your phone also remembers how far each account has been imported.</p>
 
 <p>To stop, go to <strong>Settings → Advanced → Akahu</strong> and choose
 <strong>Remove from this phone</strong>. Expenses you&rsquo;ve already imported
-stay on their trips. That only removes the tokens from Kete. To end
+stay in their groups. That only removes the tokens from Kete. To end
 Akahu&rsquo;s access to your bank, do that in your Akahu account.</p>
 
 <h2 id="categorising">Sorting imported transactions</h2>
@@ -229,19 +229,19 @@ into categories rather than all in one pile.</p>
 
 <p>To do that, it sends a list of the <strong>shop names</strong>, and the
 currency each was charged in, to Google&rsquo;s Gemini model on Google Cloud.
-That&rsquo;s under the same Google Cloud terms that cover your trips. For money
+That&rsquo;s under the same Google Cloud terms that cover your groups. For money
 coming in, it sends the payer&rsquo;s name instead of a shop&rsquo;s.</p>
 
 <p><strong>This one request isn&rsquo;t limited to the <code>us-east1</code>
 region where the rest of your data is stored.</strong> Google runs its current
 models from one global service and sends each request to whichever data
 centre can answer it, so the shop names may be processed outside the United
-States. <strong>We don&rsquo;t keep the list, and your trips, expenses and
+States. <strong>We don&rsquo;t keep the list, and your groups, expenses and
 photos stay in <code>us-east1</code>.</strong> Google may log what it&rsquo;s
 sent to check for abuse of its service, under its Google Cloud terms.</p>
 
 <p><strong>The amounts, the dates, your balance and your account number
-aren&rsquo;t sent, and neither is anything about who paid or which trip
+aren&rsquo;t sent, and neither is anything about who paid or which group
 it&rsquo;s for.</strong> What leaves your phone is a list of shop names. We
 built it that way on purpose. A list of names gives away far less than a
 financial history, and Kete is built so it can&rsquo;t send more.</p>
@@ -266,7 +266,7 @@ you to check. Nothing is saved until you save the expense.</p>
 
 <p>To read it, we send <strong>the photo of the receipt</strong> through our
 server to Google&rsquo;s Gemini model on Google Cloud, along with the
-trip&rsquo;s currency and dates and the names of its categories. This happens
+group&rsquo;s currency and dates and the names of its categories. This happens
 on both plans, and only when you scan.</p>
 
 <p class="note"><strong>A receipt can show more than the total.</strong>
@@ -274,7 +274,7 @@ Whatever is printed on it goes with the photo, such as the last digits of your
 card, your name or a loyalty number. If you&rsquo;d rather not send that, type
 the expense in instead.</p>
 
-<p><strong>Your name, your email address, the trip&rsquo;s name and your other
+<p><strong>Your name, your email address, the group&rsquo;s name and your other
 expenses aren&rsquo;t sent.</strong> Our server keeps no copy of the photo or of
 what the model read from it, and neither goes in our logs.</p>
 
@@ -287,7 +287,7 @@ terms.</p>
 
 <p><strong>Where the receipt is kept.</strong> On the Free plan, it stays on
 your phone. On Premium, it&rsquo;s also backed up to a private folder that only
-your account can read. Either way, the other people on the trip can&rsquo;t see
+your account can read. Either way, the other people in the group can&rsquo;t see
 it, and it isn&rsquo;t added to your photo library. Deleting the expense removes
 its receipt, whoever deletes the expense. So does removing the receipt from the
 expense.</p>
@@ -330,8 +330,8 @@ you&rsquo;ll keep paying for an app you no longer have.</p>
 
 <h2>How long we keep it</h2>
 <p>Until you delete it. Deleting an expense removes it for everyone on the
-trip. Deleting a trip you own removes it, its expenses and its photos for
-everyone on it. Deleting your account is covered below.</p>
+group. Deleting a group you own removes it, its expenses and its photos for
+everyone in it. Deleting your account is covered below.</p>
 
 <p>Google Analytics records, if you said yes, work differently: they expire
 after two months, and deleting things in the app doesn&rsquo;t remove them. See
@@ -365,10 +365,10 @@ Kete, there&rsquo;s already a copy in your own library, put there when
 you took it.</p>
 
 <p>That applies to <em>photos only</em>. Ending a subscription doesn&rsquo;t by
-itself remove your trips, expenses, amounts, categories or settlements. Those
+itself remove your groups, expenses, amounts, categories or settlements. Those
 follow the same rule as everything else above, and stay while the account is in
 use. Going back to the Free plan is no reason to delete anybody&rsquo;s record
-of a trip.</p>
+of a group.</p>
 
 <h2>Deleting your account and data</h2>
 <p>In the app, go to <strong>Settings → Profile → Delete account</strong>. This
@@ -379,10 +379,10 @@ permanently removes:</p>
   <li>your place search count and your receipt scan count;</li>
   <li>your receipts;</li>
   <li>your sign-in details;</li>
-  <li>every trip you own, including its expenses and photos, for everyone on it.</li>
+  <li>every group you own, including its expenses and photos, for everyone in it.</li>
 </ul>
-<p>Trips someone else owns are left alone. You&rsquo;re removed from them, and
-the expenses you added to them stay, because the trip&rsquo;s balances
+<p>Groups someone else owns are left alone. You&rsquo;re removed from them, and
+the expenses you added to them stay, because the group&rsquo;s balances
 wouldn&rsquo;t add up without them.</p>
 <p>It also removes the subscription records described above: the purchase
 token, the plan, its state and expiry, and the link between the token and your
@@ -406,7 +406,7 @@ ask for deletion by email.</p>
 
 <h2>Your rights</h2>
 <p>You can see everything Kete keeps about your account inside the app, and
-on Premium, export a trip&rsquo;s expenses to a CSV file from
+on Premium, export a group&rsquo;s expenses to a CSV file from
 <strong>Settings</strong>. You can also correct anything by editing it, and delete
 any of it. Google Analytics records aren&rsquo;t linked to your account, so
 we can&rsquo;t look them up for you. You can stop any more being counted at any
