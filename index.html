@@ -3,28 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Travel Kitty: split travel expenses with your group</title>
-<meta name="description" content="Travel Kitty is a shared travel expense app for Android. Set a daily budget, split costs and see who owes what. Free to start, no ads.">
+<title>Kete: split travel expenses with your group</title>
+<meta name="description" content="Kete is a shared travel expense app for Android. Set a daily budget, split costs and see who owes what. Free to start, no ads.">
 <link rel="canonical" href="https://travelkitty.nz/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Travel Kitty">
+<meta property="og:site_name" content="Kete">
 <meta property="og:url" content="https://travelkitty.nz/">
-<meta property="og:title" content="Travel Kitty: split travel expenses with your group">
+<meta property="og:title" content="Kete: split travel expenses with your group">
 <meta property="og:description" content="Set a daily budget, split costs and see who owes what. A shared travel expense app for Android. Free to start, no ads.">
 <meta property="og:image" content="https://travelkitty.nz/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Travel Kitty, with the Overview and Group screens from a sample trip to Japan.">
+<meta property="og:image:alt" content="Kete, with the Overview and Group screens from a sample trip to Japan.">
 <meta property="og:locale" content="en_NZ">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "name": "Travel Kitty",
+  "name": "Kete",
   "url": "https://travelkitty.nz/"
 }
 </script>
@@ -213,24 +213,13 @@
   }
   footer nav { display: flex; gap: 1.25rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1rem; }
 
-  /* ---------- cat tracks: a faint trail, never behind text ---------- */
+  /* ---------- positioning for the hero and the get-it card ---------- */
   html, body { overflow-x: clip; }
   .hero { position: relative; }
   .get { position: relative; overflow: hidden; }
-  .hero > *:not(.trail), .get > *:not(.trail) { position: relative; }
-  .trail { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; fill: var(--gold); opacity: .16; }
-  .trail-corner { inset: auto auto 0 0; width: 12rem; height: auto; opacity: .22; }
-  .trail-hero { left: 50%; width: 100vw; transform: translateX(-50%); }
-  @media (max-width: 46rem) { .trail-hero, .trail-corner { display: none; } }
-  @media (prefers-color-scheme: dark) { .trail { opacity: .24; } .trail-corner { opacity: .3; } }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="tk-paw" viewBox="0 0 988 889">
-    <path d="M122 728 120 741 120 769 122 785 130 811 145 836 165 855 195 872 232 883 269 888 307 888 330 883 365 869 419 841 442 831 464 824 481 821 507 821 540 829 573 843 634 874 669 886 680 888 717 888 756 883 782 876 809 864 829 850 841 838 851 824 860 805 866 782 868 764 867 736 864 722 854 698 841 678 811 647 760 607 733 581 710 552 669 493 643 461 615 434 584 413 550 399 511 392 467 393 435 400 401 415 368 439 336 472 271 561 251 585 230 605 172 651 149 675 134 697ZM929 286 910 279 894 276 869 276 847 281 828 290 808 305 793 322 782 339 768 371 760 400 753 437 751 478 756 504 763 519 775 533 789 542 802 547 825 551 857 550 888 542 908 533 931 518 948 502 965 479 976 456 984 426 987 405 986 365 979 340 965 315 948 298ZM59 286 36 301 23 315 10 337 2 364 0 398 3 422 7 441 21 476 38 500 52 514 73 529 100 542 131 550 163 551 186 547 206 538 218 528 230 509 235 492 237 460 232 420 225 389 218 366 204 336 190 316 174 300 160 290 141 281 119 276 94 276 78 279ZM682 2 671 0 641 0 630 2 610 9 588 22 570 39 555 59 541 87 532 114 524 162 524 211 532 251 541 273 555 294 575 312 599 323 615 326 635 326 652 323 672 316 699 300 726 275 745 249 755 230 767 197 774 159 775 132 771 96 762 69 748 45 729 25 703 9ZM285 9 260 24 242 42 227 66 217 95 213 125 214 160 219 190 231 226 243 249 261 274 280 293 302 309 329 321 352 326 380 325 400 319 421 306 439 286 454 256 459 240 464 209 464 165 457 119 449 93 435 63 417 38 402 24 380 10 357 2 347 0 317 0Z"/>
-  </symbol>
-</svg>
 
 <div class="wrap">
 
@@ -240,55 +229,30 @@
 
   <!-- ============ HERO ============ -->
   <header class="hero">
-      <svg class="trail trail-hero" viewBox="0 0 2400 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <use href="#tk-paw" x="536" y="378" width="32" height="32" transform="rotate(74.4 552 394)"/>
-        <use href="#tk-paw" x="604" y="383" width="32" height="32" transform="rotate(74.4 620 399)"/>
-        <use href="#tk-paw" x="659" y="343" width="32" height="32" transform="rotate(74.4 675 359)"/>
-        <use href="#tk-paw" x="727" y="349" width="32" height="32" transform="rotate(74.4 743 365)"/>
-        <use href="#tk-paw" x="782" y="309" width="32" height="32" transform="rotate(74.4 798 325)"/>
-        <use href="#tk-paw" x="850" y="315" width="32" height="32" transform="rotate(74.4 866 331)"/>
-        <use href="#tk-paw" x="905" y="274" width="32" height="32" transform="rotate(74.4 921 290)"/>
-        <use href="#tk-paw" x="1399" y="137" width="32" height="32" transform="rotate(74.4 1415 153)"/>
-        <use href="#tk-paw" x="1467" y="143" width="32" height="32" transform="rotate(74.4 1483 159)"/>
-        <use href="#tk-paw" x="1522" y="102" width="32" height="32" transform="rotate(74.4 1538 118)"/>
-        <use href="#tk-paw" x="1590" y="108" width="32" height="32" transform="rotate(74.4 1606 124)"/>
-        <use href="#tk-paw" x="1645" y="68" width="32" height="32" transform="rotate(74.4 1661 84)"/>
-        <use href="#tk-paw" x="1713" y="74" width="32" height="32" transform="rotate(74.4 1729 90)"/>
-        <use href="#tk-paw" x="1768" y="33" width="32" height="32" transform="rotate(74.4 1784 49)"/>
-        <use href="#tk-paw" x="1837" y="39" width="32" height="32" transform="rotate(74.4 1853 55)"/>
-      </svg>
-    <svg class="mark" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Travel Kitty">
-      <rect width="1024" height="1024" rx="225" fill="#E3A008"/>
-      <!-- Case and paw 25% bigger than the phone icon, as on the store icon. -->
-      <g transform="translate(512 512) scale(1.25) translate(-512 -494)">
-      <path d="M420 292a44 44 0 0 1 44-44h96a44 44 0 0 1 44 44v80h-44v-36a20 20 0 0 0-20-20h-56a20 20 0 0 0-20 20v36h-44z" fill="#133A66"/>
-      <rect x="270" y="356" width="484" height="384" rx="52" fill="#133A66"/>
-      <use href="#tk-paw" x="387" y="436" width="250" height="225" fill="#E3A008"/>
-      </g>
-    </svg>
+    <svg class="mark" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kete"><rect width="1024" height="1024" rx="225" fill="#E3A008"/><g transform="translate(14.9049 -54.5664) scale(1.941778)" fill="none" stroke="#133A66" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"><path d="M168 226C168 92 344 92 344 226"/><path d="M118 226H394C398 300 388 372 366 412Q356 432 332 432H180Q156 432 146 412C124 372 114 300 118 226Z"/><path d="M216 278V392"/><path d="M302 282L222 340L306 394"/></g></svg>
 
-    <h1>Travel Kitty</h1>
+    <h1>Kete</h1>
     <p class="tag">Track a trip together. Know who owes what, any time.</p>
 
     <div class="cta-row">
       <a class="badge" href="https://play.google.com/store/apps/details?id=nz.travelkitty.app"><img src="google-play-badge.png" alt="Get it on Google Play" width="646" height="250"></a>
       <a class="btn btn-ghost" href="#signin">Already using it? Sign in</a>
     </div>
-    <p class="under-cta">Now on Google Play.<br>Android app &middot; sign in to view on any device &middot; free to start &middot; no ads</p>
+    <p class="under-cta">Kete used to be called Travel Kitty.<br>Available now on Google Play.<br>Android app &middot; sign in to view on any device &middot; free to start &middot; no ads</p>
   </header>
 
   <!-- ============ WHAT IT IS ============ -->
   <section>
     <div class="sec-head center">
       <p class="eyebrow">What it is</p>
-      <h2>One shared kitty for the whole trip</h2>
-      <p>Set a daily budget, log what you spend, and let Travel Kitty do the
+      <h2>One place for the whole trip&rsquo;s spending</h2>
+      <p>Set a daily budget, log what you spend, and let Kete do the
       maths.</p>
     </div>
     <div class="duo">
       <div>
         <b>Every expense, split for you</b>
-        <span>Scan a receipt, attach a photo, drop a pin, and log each expense in any of 152 currencies. Travel Kitty splits it between everyone who shared it, automatically.</span>
+        <span>Scan a receipt, attach a photo, drop a pin, and log each expense in any of 152 currencies. Kete splits it between everyone who shared it, automatically.</span>
       </div>
       <div>
         <b>Keeps working with no signal</b>
@@ -304,7 +268,7 @@
       </div>
       <div>
         <b>No ads, no ad tracking</b>
-        <span>Travel Kitty asks first. If you say yes, it tells Google
+        <span>Kete asks first. If you say yes, it tells Google
         Analytics how the app is used, plus your phone&rsquo;s model and a rough location, but never
         your name, your email or what&rsquo;s in your trips.</span>
       </div>
@@ -332,7 +296,7 @@
 
       <figure class="shot">
         <picture><source srcset="shots/03-receipt.webp" type="image/webp"><img src="shots/03-receipt.png" alt="Add expense after scanning a Japanese ramen receipt: 3,470 yen, about $39.19, filed under Restaurants and named Ramen Tanuki Shinjuku, each marked From your receipt." loading="lazy" width="1080" height="2160"></picture>
-        <figcaption><b>Scan a receipt</b><span>Snap a receipt in any language and Travel Kitty fills in the amount, currency, category and shop for you to check.</span></figcaption>
+        <figcaption><b>Scan a receipt</b><span>Snap a receipt in any language and Kete fills in the amount, currency, category and shop for you to check.</span></figcaption>
       </figure>
 
       <figure class="shot">
@@ -387,9 +351,9 @@
             <div><b>Up to 20 people per trip</b><small>Any trip can have up to 20 people on it, counting you. That&rsquo;s the same on both plans.</small></div></li>
           <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="color:var(--tick)"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.6"/><path d="M5 8.2l2 2 4-4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <!-- 152 = kCurrencies in the app repo, lib/data/currency_table.g.dart (generated by tool/gen_currencies.js). Change both together. -->
-            <div><b>Spend in 152 currencies</b><small>Travel Kitty looks up the day&rsquo;s exchange rate and locks it in, so an expense keeps that value unless you change its currency or the trip&rsquo;s.</small></div></li>
+            <div><b>Spend in 152 currencies</b><small>Kete looks up the day&rsquo;s exchange rate and locks it in, so an expense keeps that value unless you change its currency or the trip&rsquo;s.</small></div></li>
           <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="color:var(--tick)"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.6"/><path d="M5 8.2l2 2 4-4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <div><b>Three free receipt scans</b><small>Take a photo of a receipt and Travel Kitty fills in the amount, currency, date, shop and category for you to check before you save. On Free, the receipt stays on your phone.</small></div></li>
+            <div><b>Three free receipt scans</b><small>Take a photo of a receipt and Kete fills in the amount, currency, date, shop and category for you to check before you save. On Free, the receipt stays on your phone.</small></div></li>
         </ul>
         <p class="grp">Know where everyone stands</p>
         <ul class="feat">
@@ -406,7 +370,7 @@
           <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="color:var(--tick)"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.6"/><path d="M5 8.2l2 2 4-4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <div><b>Keep your travel memories</b><small>Take a photo of the places where you spend, and look back on them whenever you like. On Free, place photos stay on your phone, and the others on your trip can&rsquo;t see them.</small></div></li>
           <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="color:var(--tick)"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.6"/><path d="M5 8.2l2 2 4-4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <div><b>Mostly works offline, in light or dark</b><small>Your expenses save on your phone and sync when you&rsquo;re back online. A new exchange rate or a receipt scan needs a connection. And Travel Kitty comes in light and dark, whichever you prefer.</small></div></li>
+            <div><b>Mostly works offline, in light or dark</b><small>Your expenses save on your phone and sync when you&rsquo;re back online. A new exchange rate or a receipt scan needs a connection. And Kete comes in light and dark, whichever you prefer.</small></div></li>
         </ul>
       </div>
 
@@ -423,9 +387,9 @@
           <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#E3A008"/><path d="M5 8.2l2 2 4-4.2" stroke="#10192B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <div><b>Scan 300 receipts a month</b><small>Keep scanning after your first three. Each receipt is backed up with its expense, so it comes with you to a new phone. Only you can see it.</small></div></li>
           <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#E3A008"/><path d="M5 8.2l2 2 4-4.2" stroke="#10192B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <div><b>Find places by name</b><small>Paying for lunch and want to pin the place? Just type its name. Travel Kitty suggests places nearby and drops the pin for you. After that, Directions opens the place&rsquo;s own page in Google Maps.</small></div></li>
+            <div><b>Find places by name</b><small>Paying for lunch and want to pin the place? Just type its name. Kete suggests places nearby and drops the pin for you. After that, Directions opens the place&rsquo;s own page in Google Maps.</small></div></li>
           <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#E3A008"/><path d="M5 8.2l2 2 4-4.2" stroke="#10192B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <div><b>Bank transactions sorted for you</b><small>Import from your bank and Travel Kitty sorts your transactions into categories by shop name, so there&rsquo;s less for you to do. Anything it can&rsquo;t place goes in Uncategorised rather than a guess.</small></div></li>
+            <div><b>Bank transactions sorted for you</b><small>Import from your bank and Kete sorts your transactions into categories by shop name, so there&rsquo;s less for you to do. Anything it can&rsquo;t place goes in Uncategorised rather than a guess.</small></div></li>
           <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#E3A008"/><path d="M5 8.2l2 2 4-4.2" stroke="#10192B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <div><b>Export your expenses</b><small>Export any trip&rsquo;s expenses as a CSV file you can open in any spreadsheet.</small></div></li>
           <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#E3A008"/><path d="M5 8.2l2 2 4-4.2" stroke="#10192B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -441,16 +405,6 @@
   <!-- ============ GET IT ============ -->
   <section id="get">
     <div class="get">
-      <svg class="trail trail-corner" viewBox="0 0 300 160" preserveAspectRatio="xMinYMax meet" aria-hidden="true">
-        <use href="#tk-paw" x="-18" y="171" width="24" height="24" transform="rotate(62.0 -6 183)"/>
-        <use href="#tk-paw" x="13" y="134" width="24" height="24" transform="rotate(62.0 25 146)"/>
-        <use href="#tk-paw" x="60" y="130" width="24" height="24" transform="rotate(62.0 72 142)"/>
-        <use href="#tk-paw" x="90" y="93" width="24" height="24" transform="rotate(62.0 102 105)"/>
-        <use href="#tk-paw" x="138" y="88" width="24" height="24" transform="rotate(62.0 150 100)"/>
-        <use href="#tk-paw" x="168" y="52" width="24" height="24" transform="rotate(62.0 180 64)"/>
-        <use href="#tk-paw" x="215" y="47" width="24" height="24" transform="rotate(62.0 227 59)"/>
-        <use href="#tk-paw" x="246" y="10" width="24" height="24" transform="rotate(62.0 258 22)"/>
-      </svg>
       <h2>Ready for your next trip?</h2>
       <p>Whether it&rsquo;s a weekend away or a big adventure, start
       free. No card, no trial, no ads. Upgrade whenever you need more.</p>
@@ -470,7 +424,7 @@
     <div class="join">
       <p class="eyebrow">Already have an account?</p>
       <h2>See your trips from any browser</h2>
-      <p>Sign in with the Google account or email you use in Travel Kitty,
+      <p>Sign in with the Google account or email you use in Kete,
       and your trips are all there. Check the balance on a laptop, or look
       over the trip on an iPhone.</p>
 
@@ -511,7 +465,7 @@
       <a href="/privacy">Privacy policy</a>
       <a href="/delete-account">Delete your account</a>
     </nav>
-    <p>Travel Kitty. A shared travel expense app for Android.<br>
+    <p>Kete. A shared travel expense app for Android.<br>
     Made in New Zealand.</p>
   </div>
 </footer>
