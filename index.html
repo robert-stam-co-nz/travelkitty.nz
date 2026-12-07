@@ -31,26 +31,26 @@
 <style>
   :root {
     color-scheme: light dark;
-    --gold: #E3A008;
-    --gold-ink: #8A6100;
+    --gold: #2E7040;
+    --gold-ink: #2E7040;
     --ink: #10192B;
     --muted: #5F6779;
     --bg: #F5F6FA;
     --card: #FFFFFF;
     --line: #E3E6ED;
-    --wash: #FBF5E6;
+    --wash: #EAF3E6;
     --tick: #128A5B;
     --shadow: 0 1px 2px rgba(16,25,43,.06), 0 8px 24px rgba(16,25,43,.06);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --gold-ink: #F0BE4B;
+      --gold-ink: #9AD4A2;
       --ink: #E9EDF5;
       --muted: #A6AEBE;
       --bg: #141A26;
       --card: #1D2534;
       --line: #2A3242;
-      --wash: #26211A;
+      --wash: #14291A;
       --tick: #4ECB9A;
       --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
     }
@@ -92,7 +92,7 @@
     border: 1px solid transparent; transition: transform .12s ease;
   }
   .btn:active { transform: translateY(1px); }
-  .btn-primary { background: var(--gold); color: #10192B; box-shadow: var(--shadow); }
+  .btn-primary { background: var(--gold); color: #FFFFFF; box-shadow: var(--shadow); }
   .btn-ghost { background: var(--card); color: var(--ink); border-color: var(--line); }
   .under-cta { font-size: .86rem; color: var(--muted); margin: 1rem 0 0; }
 
@@ -134,7 +134,7 @@
     background: var(--card); border: 1px solid var(--line);
     border-radius: 18px; padding: 1.75rem; box-shadow: var(--shadow);
   }
-  .plan.premium { border-color: rgba(227,160,8,.5); }
+  .plan.premium { border-color: rgba(46,112,64,.5); }
   .plan h3 { font-size: 1.35rem; margin: 0 0 .2rem; }
   .price { font-size: .95rem; color: var(--muted); margin: 0 0 1.25rem; }
   .price b { color: var(--ink); font-size: 1.05rem; }
@@ -151,7 +151,7 @@
   .note {
     margin: 1.25rem 0 0; padding: .8rem 1rem; border-radius: 12px;
     background: var(--wash); color: var(--gold-ink);
-    font-size: .85rem; line-height: 1.55; border: 1px solid rgba(227,160,8,.3);
+    font-size: .85rem; line-height: 1.55; border: 1px solid rgba(46,112,64,.3);
   }
   .everyone { margin-top: 1.5rem; text-align: center; color: var(--muted); font-size: .92rem; }
   .plan-intro { color: var(--muted); font-size: .95rem; margin: 0 0 .5rem; }
@@ -162,7 +162,7 @@
 
   /* ---------- get it ---------- */
   .get {
-    background: var(--wash); border: 1px solid rgba(227,160,8,.35);
+    background: var(--wash); border: 1px solid rgba(46,112,64,.35);
     border-radius: 22px; padding: 2.5rem 1.5rem; text-align: center;
   }
   .get h2 { font-size: clamp(1.6rem, 4.5vw, 2.1rem); margin: 0 0 .6rem; }
@@ -170,7 +170,7 @@
   .get > p.under-cta { margin: 1rem auto 0; }
   .get .iphone {
     max-width: 30rem; margin: 1.75rem auto 0; padding-top: 1.25rem;
-    border-top: 1px solid rgba(227,160,8,.35); font-size: .95rem;
+    border-top: 1px solid rgba(46,112,64,.35); font-size: .95rem;
   }
   .get .iphone b { color: var(--ink); }
 
@@ -229,7 +229,7 @@
 
   <!-- ============ HERO ============ -->
   <header class="hero">
-    <svg class="mark" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kete"><rect width="1024" height="1024" rx="225" fill="#E3A008"/><g transform="translate(14.9049 -54.5664) scale(1.941778)" fill="none" stroke="#133A66" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"><path d="M168 226C168 92 344 92 344 226"/><path d="M118 226H394C398 300 388 372 366 412Q356 432 332 432H180Q156 432 146 412C124 372 114 300 118 226Z"/><path d="M216 278V392"/><path d="M302 282L222 340L306 394"/></g></svg>
+    <svg class="mark" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kete"><rect width="1024" height="1024" rx="225" fill="#BFE6A0"/><g transform="translate(14.9049 -54.5664) scale(1.941778)" fill="none" stroke="#1F5A35" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"><path d="M168 226C168 92 344 92 344 226"/><path d="M118 226H394C398 300 388 372 366 412Q356 432 332 432H180Q156 432 146 412C124 372 114 300 118 226Z"/><path d="M216 278V392"/><path d="M302 282L222 340L306 394"/></g></svg>
 
     <h1>Kete</h1>
     <p class="tag">Share costs as a group. Know who owes what, any time.</p>
@@ -380,19 +380,19 @@
         <p class="plan-intro">For when you&rsquo;ve got more groups on the go and want less time sorting expenses.</p>
         <p class="grp">Everything in Free, plus</p>
         <ul class="feat">
-          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#E3A008"/><path d="M5 8.2l2 2 4-4.2" stroke="#10192B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#2E7040"/><path d="M5 8.2l2 2 4-4.2" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <div><b>Unlimited groups</b><small>Have as many groups of your own on the go as you like. Everything you&rsquo;ve already entered stays where it is.</small></div></li>
-          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#E3A008"/><path d="M5 8.2l2 2 4-4.2" stroke="#10192B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#2E7040"/><path d="M5 8.2l2 2 4-4.2" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <div><b>Your photos, backed up</b><small>Your place photos are backed up online and shared with everyone in the group. Get a new phone? They come with you.</small></div></li>
-          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#E3A008"/><path d="M5 8.2l2 2 4-4.2" stroke="#10192B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#2E7040"/><path d="M5 8.2l2 2 4-4.2" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <div><b>Scan 300 receipts a month</b><small>Keep scanning after your first three. Each receipt is backed up with its expense, so it comes with you to a new phone. Only you can see it.</small></div></li>
-          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#E3A008"/><path d="M5 8.2l2 2 4-4.2" stroke="#10192B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#2E7040"/><path d="M5 8.2l2 2 4-4.2" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <div><b>Find places by name</b><small>Paying for lunch and want to pin the place? Just type its name. Kete suggests places nearby and drops the pin for you. After that, Directions opens the place&rsquo;s own page in Google Maps.</small></div></li>
-          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#E3A008"/><path d="M5 8.2l2 2 4-4.2" stroke="#10192B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#2E7040"/><path d="M5 8.2l2 2 4-4.2" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <div><b>Bank transactions sorted for you</b><small>Import from your bank and Kete sorts your transactions into categories by shop name, so there&rsquo;s less for you to do. Anything it can&rsquo;t place goes in Uncategorised rather than a guess.</small></div></li>
-          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#E3A008"/><path d="M5 8.2l2 2 4-4.2" stroke="#10192B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#2E7040"/><path d="M5 8.2l2 2 4-4.2" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <div><b>Export your expenses</b><small>Export any group&rsquo;s expenses as a CSV file you can open in any spreadsheet.</small></div></li>
-          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#E3A008"/><path d="M5 8.2l2 2 4-4.2" stroke="#10192B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#2E7040"/><path d="M5 8.2l2 2 4-4.2" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <div><b>Make your own categories</b><small>Everyone tracks spending a little differently. Make your own categories to suit the way your group spends.</small></div></li>
         </ul>
       </div>
