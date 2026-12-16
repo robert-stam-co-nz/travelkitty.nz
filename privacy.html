@@ -37,7 +37,7 @@
 <body>
 
 <h1>Privacy policy</h1>
-<p class="updated"><a href="/">Kete</a> · last updated 6 December 2026</p>
+<p class="updated"><a href="/">Kete</a> · last updated 15 December 2026</p>
 
 <p>Kete is a shared expense app. You keep track of shared
 costs, on your own or with other people, and Kete works out who owes
@@ -52,11 +52,11 @@ a question about this policy or about your data, email
 <h2>What we collect</h2>
 <p>Only what you type in, plus what we need to sign you in, and a few things
 set out below.</p>
-<p>Each of those has its own section. If you subscribe, we keep what Google Play tells us about your subscription; see
+<p>Each of those has its own section. If you subscribe, we keep what Google Play or the App Store tells us about your subscription; see
 <a href="#subscriptions">Subscriptions and payment</a>. If you set up your own
 bank connection through Akahu, we keep what you import; see
 <a href="#banks">Connecting your own bank through Akahu</a>. If you scan a
-receipt, we send the photo of it to be read; see
+receipt and say yes when Kete asks, we send the photo of it to be read; see
 <a href="#receipts">Scanning a receipt</a>.</p>
 <p>If you say yes to sharing how you use the app, Kete also sends some
 counts to Google Analytics; see <a href="#analytics">Counting how the app is
@@ -64,7 +64,7 @@ used</a>.</p>
 
 <table>
   <tr><th>Data</th><th>Why</th></tr>
-  <tr><td>Email address</td><td>It identifies your account, and it&rsquo;s how you sign in and reset your password. If you sign in with Google, it comes from your Google account.</td></tr>
+  <tr><td>Email address</td><td>It identifies your account, and it&rsquo;s how you sign in and reset your password. If you sign in with Google, it comes from your Google account. If you sign in with Apple, it comes from Apple, and if you chose Hide My Email it&rsquo;s a private address that Apple forwards to your real one.</td></tr>
   <tr><td>Display name</td><td>Shown to the other people in groups you share, so they can see who paid.</td></tr>
   <tr><td>Avatar colour</td><td>A colour you choose, so people are easy to tell apart in the list of members.</td></tr>
   <tr><td>Groups</td><td>Name, dates, budget, currency, and a cover photo if you add one. A cover photo is uploaded and shared with the group on both plans.</td></tr>
@@ -147,8 +147,8 @@ stored there. See &ldquo;Other services Kete uses&rdquo; below.</p>
   <li id="places"><strong>Google Places</strong>: only on Premium, and only when you type in <em>Place name</em> while pinning an expense. What you type is sent to Google with where you are, or the point the map is showing, so Google can suggest places nearby. When you pick one, Kete asks Google exactly where it is. Google receives this under its own <a href="https://policies.google.com/privacy">privacy policy</a>. No account details, expense amounts or group details are sent.</li>
   <li><strong>Exchange rates</strong>: when an expense is in a different currency from the group&rsquo;s, Kete gets a rate from a public exchange-rate service. The request holds only the currency codes: no personal details and no amounts.</li>
   <li><strong>Akahu</strong>: only if you set it up yourself. Akahu is a New Zealand service that links apps to banks. See <a href="#banks">Connecting your own bank through Akahu</a> below.</li>
-  <li><strong>Google Cloud (Gemini)</strong>: for two things only. When you scan a receipt, on either plan, the photo of it is sent to be read; see <a href="#receipts">Scanning a receipt</a> below. When you import transactions through Akahu on Premium, a list of shop names is sent so we can work out what kind of business each one is; see <a href="#categorising">Sorting imported transactions</a> below. Each section sets out what is sent and what isn&rsquo;t.</li>
-  <li><strong>Firebase Crashlytics</strong>: when Kete crashes or hits an error it couldn&rsquo;t handle, it sends a report so we can find and fix the problem. The report holds the technical details of what went wrong: where in the code it failed (the stack trace), the type of device, the version of Android and of Kete, and how long it had been running. It also carries an installation ID, which the app makes itself. It isn&rsquo;t your account, your email address or anything you typed. <strong>Your groups, expenses, amounts, photos and pinned locations aren&rsquo;t in a crash report.</strong> Reports are sent automatically, and for now there&rsquo;s no way to turn them off inside the app. If you&rsquo;d rather not send them, that&rsquo;s a reason not to install it, and one we&rsquo;d like to hear about at the address above.</li>
+  <li><strong>Google Cloud (Gemini)</strong>: for two things only. When you scan a receipt, on either plan, and say yes when Kete asks, the photo of it is sent to be read; see <a href="#receipts">Scanning a receipt</a> below. When you import transactions through Akahu on Premium, and you say yes when Kete asks, your bank&rsquo;s description of each payment is sent so we can work out what kind of business each one is; see <a href="#categorising">Sorting imported transactions</a> below. Each section sets out what is sent and what isn&rsquo;t.</li>
+  <li><strong>Firebase Crashlytics</strong>: when Kete crashes or hits an error it couldn&rsquo;t handle, it sends a report so we can find and fix the problem. The report holds the technical details of what went wrong: where in the code it failed (the stack trace), the type of device, the version of Android or iOS and of Kete, and how long it had been running. It also carries an installation ID, which the app makes itself. It isn&rsquo;t your account, your email address or anything you typed. <strong>Your groups, expenses, amounts, photos and pinned locations aren&rsquo;t in a crash report.</strong> Reports are sent automatically, and for now there&rsquo;s no way to turn them off inside the app. If you&rsquo;d rather not send them, that&rsquo;s a reason not to install it, and one we&rsquo;d like to hear about at the address above.</li>
   <li><strong>Google Analytics for Firebase</strong>: off unless you say yes. If you do, Kete sends Google counts of what&rsquo;s done in the app, never your name, email address or what&rsquo;s in your groups; see <a href="#analytics">Counting how the app is used</a>.</li>
 </ul>
 
@@ -228,24 +228,34 @@ Akahu&rsquo;s access to your bank, do that in your Akahu account.</p>
 out what kind of business each shop is, so the expenses arrive already sorted
 into categories rather than all in one pile.</p>
 
-<p>To do that, it sends a list of the <strong>shop names</strong>, and the
-currency each was charged in, to Google&rsquo;s Gemini model on Google Cloud.
-That&rsquo;s under the same Google Cloud terms that cover your groups. For money
-coming in, it sends the payer&rsquo;s name instead of a shop&rsquo;s.</p>
+<p>To do that, it sends <strong>the description your bank gives each
+payment</strong> to Google&rsquo;s Gemini model on Google Cloud. That&rsquo;s
+usually a shop&rsquo;s name, but for a payment to a person it can be their name.
+With each one go the currency it was charged in and the category your bank
+gave it, if any, and with the list go the names of your group&rsquo;s categories,
+so the model can pick one. That&rsquo;s under the same Google Cloud terms that
+cover your groups. Money coming in isn&rsquo;t sent, and neither is anything
+your own sorting rules have already placed.</p>
+
+<p><strong>Kete asks you first.</strong> The first time an import on Premium
+has something to sort, Kete asks whether to sort with Google&rsquo;s AI. If you
+say no, nothing is sent, your imports arrive in Uncategorised, and Kete
+doesn&rsquo;t ask again. You can change your answer any time in
+<strong>Settings → Privacy</strong>. Kete asks from version 1.11; earlier
+versions sorted without asking.</p>
 
 <p><strong>This one request isn&rsquo;t limited to the <code>us-east1</code>
 region where the rest of your data is stored.</strong> Google runs its current
 models from one global service and sends each request to whichever data
-centre can answer it, so the shop names may be processed outside the United
+centre can answer it, so the descriptions may be processed outside the United
 States. <strong>We don&rsquo;t keep the list, and your groups, expenses and
 photos stay in <code>us-east1</code>.</strong> Google may log what it&rsquo;s
 sent to check for abuse of its service, under its Google Cloud terms.</p>
 
 <p><strong>The amounts, the dates, your balance and your account number
 aren&rsquo;t sent, and neither is anything about who paid or which group
-it&rsquo;s for.</strong> What leaves your phone is a list of shop names. We
-built it that way on purpose. A list of names gives away far less than a
-financial history, and Kete is built so it can&rsquo;t send more.</p>
+it&rsquo;s for.</strong> We built it that way on purpose: a list of payment
+descriptions gives away far less than a financial history.</p>
 
 <p>Google processes that list on our instructions, as a service provider, and
 <strong>doesn&rsquo;t use it to train its models</strong>. That&rsquo;s the same
@@ -268,7 +278,13 @@ you to check. Nothing is saved until you save the expense.</p>
 <p>To read it, we send <strong>the photo of the receipt</strong> through our
 server to Google&rsquo;s Gemini model on Google Cloud, along with the
 group&rsquo;s currency and dates and the names of its categories. This happens
-on both plans, and only when you scan.</p>
+on both plans, and only when you scan and have said yes.</p>
+
+<p><strong>Kete asks you first.</strong> The first time you tap Scan, it asks
+whether to read receipts with Google&rsquo;s AI. If you say no, nothing is sent,
+Kete doesn&rsquo;t ask again, and you can type the expense in. You can change your answer any time in
+<strong>Settings → Privacy</strong>. Kete asks from version 1.11; earlier versions
+read receipts without asking.</p>
 
 <p class="note"><strong>A receipt can show more than the total.</strong>
 Whatever is printed on it goes with the photo, such as the last digits of your
@@ -295,42 +311,50 @@ expense.</p>
 
 <h2 id="subscriptions">Subscriptions and payment</h2>
 <p><strong>We never see how you pay.</strong> You buy Premium through Google
-Play, and Google takes the payment. Your card number, your billing address and
-everything else you give Google stay with Google. None of it passes through
-Kete, and none of it is stored on our servers. Google is the seller,
-and the subscription is an agreement between you and Google.</p>
+Play on Android, or the App Store on iPhone, and Google or Apple takes the
+payment. Your card number, your billing address and everything else you give
+them stay with them. None of it passes through Kete, and none of it is stored
+on our servers. Google or Apple is the seller, and the subscription is an
+agreement between you and them.</p>
 
-<p>What we do keep, against your account, is what Google tells us about the
-subscription itself:</p>
+<p>What we do keep, against your account, is what Google or Apple tells us about
+the subscription itself:</p>
 <ul>
-  <li>a <strong>purchase token</strong>: a code Google gives each purchase to identify it;</li>
+  <li>a <strong>purchase code</strong>: Google&rsquo;s purchase token, or Apple&rsquo;s transaction ID, which identifies the purchase;</li>
   <li>which plan was bought, monthly or yearly;</li>
-  <li>whether it&rsquo;s active now, and when the paid period ends.</li>
+  <li>whether it&rsquo;s active now, when the paid period ends, and, for the App Store, whether it&rsquo;s set to renew.</li>
 </ul>
 
 <p>That&rsquo;s how Kete knows an account has Premium. Our server
-checks it with Google, rather than your phone working it out, because if the
+checks it with Google or Apple, rather than your phone working it out, because if the
 app could give itself Premium, anybody could.</p>
 
-<p>We also keep a record linking that purchase token to your account. The
-reason is dull but necessary. When Google tells us a subscription has renewed,
-lapsed, been cancelled or been refunded, the message names the token, not the
-person. Without the link, we&rsquo;d have no way to know whose subscription had
-changed. Those messages from Google don&rsquo;t contain payment details
+<p>We also keep a record linking that purchase code to your account. The
+reason is dull but necessary. When Google or Apple tells us a subscription has
+renewed, lapsed, been cancelled or been refunded, the message names the
+purchase, not the person. Without the link, we&rsquo;d have no way to know whose
+subscription had changed. Those messages don&rsquo;t contain payment details
 either.</p>
 
 <p class="note"><strong>Deleting your account doesn&rsquo;t cancel your
-subscription.</strong> It keeps renewing, and Google keeps charging you, until
-you cancel it yourself in Google Play: <strong>Play Store → your profile →
-Payments and subscriptions</strong>. Kete can&rsquo;t cancel it for you,
+subscription.</strong> It keeps renewing, and Google or Apple keeps charging you, until
+you cancel it yourself: on Android in <strong>Play Store → your profile →
+Payments and subscriptions</strong>, on iPhone in <strong>Settings → your name →
+Subscriptions</strong>. Kete can&rsquo;t cancel it for you,
 and doesn&rsquo;t quietly do it on your behalf: the agreement is between you and
-Google. If you&rsquo;re leaving, cancel there as well as deleting here, or
+Google or Apple. If you&rsquo;re leaving, cancel there as well as deleting here, or
 you&rsquo;ll keep paying for an app you no longer have.</p>
 
-<p>Deleting your account does remove the records described above.</p>
+<p><strong>Deleting your account keeps this purchase record, and its link to your
+account, until the subscription ends.</strong> Then we delete it. If you sign up again while you&rsquo;re
+still paying, that link is how Kete knows the Premium you paid for is yours.
+Your profile, groups and everything else listed under
+&ldquo;Deleting your account and data&rdquo; go straight away.</p>
 
 <h2>How long we keep it</h2>
-<p>Until you delete it. Deleting an expense removes it for everyone on the
+<p>Until you delete it, apart from a subscription&rsquo;s purchase record, which
+is kept until the subscription ends (see <a href="#subscriptions">Subscriptions
+and payment</a>). Deleting an expense removes it for everyone on the
 group. Deleting a group you own removes it, its expenses and its photos for
 everyone in it. Deleting your account is covered below.</p>
 
@@ -385,9 +409,11 @@ permanently removes:</p>
 <p>Groups someone else owns are left alone. You&rsquo;re removed from them, and
 the expenses you added to them stay, because the group&rsquo;s balances
 wouldn&rsquo;t add up without them.</p>
-<p>It also removes the subscription records described above: the purchase
-token, the plan, its state and expiry, and the link between the token and your
-account.</p>
+<p>Deleting your account also removes the Premium status on your account. The record of the purchase,
+and its link to your account, are kept until the subscription ends, then
+deleted; see <a href="#subscriptions">Subscriptions and payment</a>.</p>
+<p>If you signed in with Apple, deleting also tells Apple that Kete no longer
+uses your Apple sign-in.</p>
 <p>It also clears your Akahu tokens from the phone you delete the account on.
 If you added them on another phone too, remove them there. Deleting your Kete account doesn&rsquo;t end Akahu&rsquo;s access to your bank: do that in
 your Akahu account.</p>
@@ -395,9 +421,10 @@ your Akahu account.</p>
 said yes. They aren&rsquo;t linked to your account, and they expire after two
 months.</p>
 <p class="note"><strong>It doesn&rsquo;t cancel a Premium subscription, and
-nothing here can.</strong> That&rsquo;s an agreement between you and Google. It
-renews, and Google charges you, until you cancel it in Google Play:
-<strong>Play Store → your profile → Payments and subscriptions</strong>. Do that
+nothing here can.</strong> That&rsquo;s an agreement between you and Google or Apple. It
+renews, and they charge you, until you cancel it: on Android in
+<strong>Play Store → your profile → Payments and subscriptions</strong>, on iPhone
+in <strong>Settings → your name → Subscriptions</strong>. Do that
 as well, in whichever order you like, or you&rsquo;ll keep paying for an app
 you&rsquo;ve deleted. See <a href="#subscriptions">Subscriptions and
 payment</a>.</p>
