@@ -78,6 +78,10 @@ used</a>.</p>
   <tr><td>Place search count</td><td>Premium only. How many places you&rsquo;ve picked from place search this month, so we can apply the monthly allowance. It&rsquo;s just a number for each month: not what you searched for, and not where.</td></tr>
   <tr><td>Top-ups and settlements</td><td>Amounts, notes and dates you enter to adjust or settle a group&rsquo;s balance.</td></tr>
   <tr><td>Join requests</td><td>When you request to join a group with an invite link, the group&rsquo;s owner sees your name and email address, so they can check it&rsquo;s you. We delete both from the request as soon as it&rsquo;s approved, declined or cancelled. If nobody answers, we delete them after about 30 days.</td></tr>
+  <tr><td>Blocked people</td><td>If a group&rsquo;s owner blocks you from asking to join it, we keep your name on that group&rsquo;s blocked list, which only the owner sees. It goes when they unblock you, or when the group or your account is deleted.</td></tr>
+  <tr><td>Reports</td><td>If you report something, we keep who sent it, who it&rsquo;s about, the reason, your note, and a copy of the words you reported. Only we can see reports.</td></tr>
+  <tr><td>Kete&rsquo;s rules</td><td>The date you agreed to <a href="/rules">Kete&rsquo;s rules</a>.</td></tr>
+  <tr><td>Photo check count</td><td>How many of your photos were checked today, so nobody can overload the check. It&rsquo;s just a number.</td></tr>
   <tr><td>Notifications</td><td>So Kete can tell your phone when a recurring expense is added or stops. We keep an ID that Firebase makes for Kete on your phone, linked to your account, with whether it&rsquo;s Android or iPhone, whether notifications are allowed, and when it was last updated. We keep this even if you haven&rsquo;t allowed them. We remove it when you sign out or delete your account. If you sign out with no signal, we remove it when you next sign in on that phone with signal. If an ID isn&rsquo;t updated for 270 days, we stop sending to it.</td></tr>
 </table>
 
@@ -157,6 +161,7 @@ there. See &ldquo;Other services Kete uses&rdquo; below.</p>
   <li><strong>Exchange rates</strong>: when an expense is in a different currency from the group&rsquo;s, Kete gets a rate from a public exchange-rate service. The request holds only the currency codes: no personal details and no amounts.</li>
   <li><strong>Akahu</strong>: only if you set it up yourself. Akahu is a New Zealand service that links apps to banks. See <a href="#banks">Connecting your own bank through Akahu</a> below.</li>
   <li><strong>Google Cloud (Gemini)</strong>: for two things only. When you scan a receipt, on either plan, and say yes when Kete asks, the photo of it is sent to be read; see <a href="#receipts">Scanning a receipt</a> below. When you import transactions through Akahu on Premium, and you say yes when Kete asks, your bank&rsquo;s description of each payment is sent so we can work out what kind of business each one is; see <a href="#categorising">Sorting imported transactions</a> below. Each section sets out what is sent and what isn&rsquo;t.</li>
+  <li id="photo-check"><strong>Google Cloud Vision</strong>: before a place photo, a group&rsquo;s cover or a profile picture is shared, we send it through our server to Google, which looks for nudity and violence. If it finds some, the photo isn&rsquo;t shared, and stays on your phone. Receipts aren&rsquo;t sent for this check, and neither are photos that stay on your phone. Only the photo goes: not your name, or which group it&rsquo;s for. Google processes it in memory, doesn&rsquo;t save it, and doesn&rsquo;t use it to train its models. It may be checked outside the United States. If the check isn&rsquo;t working, the photo is shared without it.</li>
   <li><strong>Firebase Crashlytics</strong>: when Kete crashes or hits an error it couldn&rsquo;t handle, it sends a report so we can find and fix the problem. The report holds the technical details of what went wrong: where in the code it failed (the stack trace), the type of device, the version of Android or iOS and of Kete, and how long it had been running. It also carries an installation ID, which the app makes itself. It isn&rsquo;t your account, your email address or anything you typed. <strong>Your groups, expenses, amounts, photos and pinned locations aren&rsquo;t in a crash report.</strong> Reports are sent automatically, and for now there&rsquo;s no way to turn them off inside the app. If you&rsquo;d rather not send them, that&rsquo;s a reason not to install it, and one we&rsquo;d like to hear about at the address above.</li>
   <li><strong>Firebase Cloud Messaging</strong>: Google&rsquo;s service that delivers Kete&rsquo;s notifications. On an iPhone, it passes them to Apple&rsquo;s push service to deliver. A notification holds the expense&rsquo;s description (or its category, if it has none) and the group&rsquo;s name. If a recurring expense stops because someone left the group, it names them too. It also carries codes Kete uses to open the right expense when you tap it. Kete doesn&rsquo;t add amounts or email addresses. Notifications may be processed outside the United States.</li>
   <li><strong>Google Analytics for Firebase</strong>: off unless you say yes. If you do, Kete sends Google counts of what&rsquo;s done in the app, never your name, email address or what&rsquo;s in your groups; see <a href="#analytics">Counting how the app is used</a>.</li>
@@ -364,11 +369,15 @@ Your profile, groups and everything else listed under
 &ldquo;Deleting your account and data&rdquo; go straight away.</p>
 
 <h2>How long we keep it</h2>
-<p>Until you delete it, apart from a subscription&rsquo;s purchase record, which
-is kept until the subscription ends (see <a href="#subscriptions">Subscriptions
+<p>Until you delete it, apart from reports (below) and a subscription&rsquo;s
+purchase record, which is kept until the subscription ends (see <a href="#subscriptions">Subscriptions
 and payment</a>). Deleting an expense removes it for everyone on the
 group. Deleting a group you own removes it, its expenses and its photos for
 everyone in it. Deleting your account is covered below.</p>
+
+<p>We keep a report for longer: until 90 days after we&rsquo;ve dealt
+with it, even if the expense or group is deleted first, or the account of the
+person who sent it or the person it&rsquo;s about.</p>
 
 <p>Google Analytics records, if you said yes, work differently: they expire
 after two months, and deleting things in the app doesn&rsquo;t remove them. See
@@ -417,6 +426,7 @@ permanently removes:</p>
   <li>your place search count and your receipt scan count;</li>
   <li>your receipt images;</li>
   <li>your sign-in details;</li>
+  <li>the date you agreed to Kete&rsquo;s rules, and your photo check count;</li>
   <li>every group you own, including its expenses and photos, for everyone in it.</li>
 </ul>
 <p>Groups someone else owns are left alone. You&rsquo;re removed from them, and
