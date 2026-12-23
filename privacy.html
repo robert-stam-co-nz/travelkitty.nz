@@ -67,18 +67,18 @@ used</a>.</p>
   <tr><td>Email address</td><td>It identifies your account, and it&rsquo;s how you sign in and reset your password. If you sign in with Google, it comes from your Google account. If you sign in with Apple, it comes from Apple, and if you chose Hide My Email it&rsquo;s a private address that Apple forwards to your real one.</td></tr>
   <tr><td>Display name</td><td>Shown to the other people in groups you share, so they can see who paid.</td></tr>
   <tr><td>Avatar colour</td><td>A colour you choose, so people are easy to tell apart in the list of members.</td></tr>
-  <tr><td>Profile picture</td><td>Optional. One you add in Kete, or the one from your Google account if you sign in with Google. The people in your groups see it.</td></tr>
+  <tr><td>Profile picture</td><td>If you sign in with Google, Kete shows your Google account&rsquo;s picture. You can use your own instead, and so can anyone else. The people in your groups see it.</td></tr>
   <tr><td>Time zone</td><td>The time zone your phone is set to, such as Pacific/Auckland, so Kete knows what day it is where you are. It isn&rsquo;t your location.</td></tr>
   <tr><td>Groups</td><td>Name, dates, budget, currency, and a cover photo if you add one. A cover photo is uploaded and shared with the group on both plans.</td></tr>
   <tr><td>Expenses</td><td>Amount, currency, exchange rate, category, description, date, who paid, and who it&rsquo;s split between.</td></tr>
   <tr><td>Place photos</td><td>Optional. Only if you take or attach one. On Free, it stays on your phone and nobody else sees it. On Premium, it&rsquo;s uploaded and shared with everyone in the group.</td></tr>
-  <tr><td>Receipts</td><td>Optional. Only if you scan one. The image is private to you. If you save the items from it, the group sees those items on the expense.</td></tr>
+  <tr><td>Receipts</td><td>Optional. Only if you scan one. The image is private to you. Items read from it can be saved on the expense, where the group sees them. Kete does that itself when they add up to the receipt total.</td></tr>
   <tr><td>Receipt scan count</td><td>How many receipts you&rsquo;ve scanned, so we can apply your allowance. We also keep a fingerprint of each recent image, so scanning the same receipt twice counts once. The fingerprint can&rsquo;t be turned back into the image.</td></tr>
   <tr><td>Expense locations</td><td>Optional. Only if you pin one on the map. Stored as coordinates and, where there is one, a place name.</td></tr>
   <tr><td>Place search count</td><td>Premium only. How many places you&rsquo;ve picked from place search this month, so we can apply the monthly allowance. It&rsquo;s just a number for each month: not what you searched for, and not where.</td></tr>
   <tr><td>Top-ups and settlements</td><td>Amounts, notes and dates you enter to adjust or settle a group&rsquo;s balance.</td></tr>
   <tr><td>Join requests</td><td>When you request to join a group with an invite link, the group&rsquo;s owner sees your name and email address, so they can check it&rsquo;s you. We delete both from the request as soon as it&rsquo;s approved, declined or cancelled. If nobody answers, we delete them after about 30 days.</td></tr>
-  <tr><td>Notifications</td><td>So Kete can tell your phone when a recurring expense is added or stops. We keep an ID that Firebase makes for Kete on your phone, linked to your account, with whether it&rsquo;s Android or iPhone, whether notifications are allowed, and when it was last updated. We keep this even if you haven&rsquo;t allowed them. We remove it when you sign out or delete your account. If you sign out with no signal, we remove it when you next sign in on that phone with signal. We stop using it after 270 days without an update.</td></tr>
+  <tr><td>Notifications</td><td>So Kete can tell your phone when a recurring expense is added or stops. We keep an ID that Firebase makes for Kete on your phone, linked to your account, with whether it&rsquo;s Android or iPhone, whether notifications are allowed, and when it was last updated. We keep this even if you haven&rsquo;t allowed them. We remove it when you sign out or delete your account. If you sign out with no signal, we remove it when you next sign in on that phone with signal. If an ID isn&rsquo;t updated for 270 days, we stop sending to it.</td></tr>
 </table>
 
 <p>Kete does <strong>not</strong> collect your contacts, your
@@ -96,8 +96,8 @@ the background. If you say no, it works normally: you can drag the map to the
 spot instead.</p>
 
 <p>On Premium, you can also find a place by typing its name. Kete asks you
-first, and you can change your answer any time in <strong>Settings →
-Privacy</strong>. If you say yes, then when you type a name Kete sends what you typed to Google, along with where you are at that
+first whether to send what you type to Google, and you can change your answer
+any time in <strong>Settings → Privacy</strong>. If you say yes, then when you type a name Kete sends what you typed to Google, along with where you are at that
 moment, so Google can suggest places near you. If it doesn&rsquo;t know where
 you are, it sends the point the map is showing instead. See
 <a href="#places">Google Places</a> below. Nothing is sent if you just tap the
@@ -111,8 +111,9 @@ name, profile picture and avatar colour. On Premium, they also see your place ph
 those stay on your phone.</p>
 <p>They can&rsquo;t see your email address, your other groups, or anything else
 about your account. They can&rsquo;t see the image of a receipt
-you scan either. But if you save the items from it, they&rsquo;re part of the
-expense, so the group sees each item and its price.</p>
+you scan either. The items are different: if they&rsquo;re saved on
+the expense, the group sees each one you left ticked, and its price. Kete saves
+them itself when they add up to the receipt total.</p>
 <p>The one exception is a request to join a group. Until the group&rsquo;s owner
 answers it, the owner sees your email address, so they can check it&rsquo;s you.</p>
 
@@ -136,18 +137,18 @@ window.</p>
 <ul>
   <li><strong>Firebase Authentication</strong>: your email address and sign-in details. Google holds passwords in hashed (scrambled) form, and we never see them.</li>
   <li><strong>Cloud Firestore</strong>: groups, expenses, categories, balances.</li>
-  <li><strong>Cloud Storage</strong>: group cover photos, and on Premium, place photos and backed-up receipts.</li>
+  <li><strong>Cloud Storage</strong>: group cover photos and profile pictures, and on Premium, place photos and backed-up receipts.</li>
   <li><strong>Firebase App Check</strong>: checks that requests come from the real app rather than a script.</li>
 </ul>
 <p>Google handles this data for us as a service provider. How it does that is
 covered by the <a href="https://firebase.google.com/support/privacy">Firebase
 privacy documentation</a>. Data is encrypted while it travels.</p>
-<p>We only share your information with services that protect it at least as
-well as this policy does. They&rsquo;re listed under &ldquo;Other services Kete
-uses&rdquo; below.</p>
+<p>Every service we share your information with must protect it at least as
+well as this policy does. That covers Google Firebase above, the services
+listed below, and Apple and Google for sign-in and payments.</p>
 
-<p>Google Maps is separate from all of this: it draws the maps, and nothing is
-stored there. See &ldquo;Other services Kete uses&rdquo; below.</p>
+<p>Google Maps is separate: your groups and expenses aren&rsquo;t stored
+there. See &ldquo;Other services Kete uses&rdquo; below.</p>
 
 <h2>Other services Kete uses</h2>
 <ul>
@@ -302,8 +303,9 @@ card, your name or a loyalty number. If you&rsquo;d rather not send that, type
 the expense in instead.</p>
 
 <p><strong>Your name, your email address, the group&rsquo;s name and your other
-expenses aren&rsquo;t sent.</strong> Our server keeps no copy of the photo or of
-what the model read from it, and neither goes in our logs.</p>
+expenses aren&rsquo;t sent.</strong> Reading it leaves no copy of the photo or of
+the model&rsquo;s answer on our server or in our logs. What you save on the
+expense, including any items, is kept like the rest of the expense.</p>
 
 <p>Like bank sorting, this request isn&rsquo;t limited to
 <code>us-east1</code>, so the photo may be processed outside the United States.
@@ -315,7 +317,7 @@ terms.</p>
 <p><strong>Where the receipt is kept.</strong> On the Free plan, it stays on
 your phone. On Premium, it&rsquo;s also backed up to a private folder that only
 your account can read. Either way, the other people in the group can&rsquo;t see
-it, and it isn&rsquo;t added to your photo library. Deleting the expense removes
+the image, and it isn&rsquo;t added to your photo library. Deleting the expense removes
 its receipt, whoever deletes the expense. So does removing the receipt from the
 expense.</p>
 
@@ -388,7 +390,7 @@ again. Receipts are different: a receipt you scan stays inside Kete,
 and isn&rsquo;t saved to your photo library.</p>
 
 <p><strong>Photos are the exception, and only on a paid plan.</strong> Storing
-photos and receipts on our servers is part of what a subscription pays for. In
+place photos and receipts on our servers is part of what a subscription pays for. In
 what follows, a backed-up receipt counts as a photo.</p>
 <p>If a subscription ends, we may remove uploaded photos from our servers after
 a period, rather than store them forever for an account that&rsquo;s no longer
@@ -413,14 +415,16 @@ permanently removes:</p>
   <li>the notification ID for each of your phones;</li>
   <li>your custom categories;</li>
   <li>your place search count and your receipt scan count;</li>
-  <li>your receipts;</li>
+  <li>your receipt images;</li>
   <li>your sign-in details;</li>
   <li>every group you own, including its expenses and photos, for everyone in it.</li>
 </ul>
 <p>Groups someone else owns are left alone. You&rsquo;re removed from them, and
 the expenses you added to them stay, because the group&rsquo;s balances
 wouldn&rsquo;t add up without them. Photos you shared on those expenses stay
-too. If you don&rsquo;t want that, delete them from the group first.</p>
+too. If you don&rsquo;t want that, remove the photos from those expenses before
+you delete your account. In an archived group, the owner has to unarchive it
+first.</p>
 <p>Deleting your account also removes the Premium status on your account. The record of the purchase,
 and its link to your account, are kept until the subscription ends, then
 deleted; see <a href="#subscriptions">Subscriptions and payment</a>.</p>
@@ -445,13 +449,13 @@ payment</a>.</p>
 ask for deletion by email.</p>
 
 <h2>Your rights</h2>
-<p>You can see everything Kete keeps about your account inside the app, and
+<p>You can see your profile, groups and expenses in the app, and
 on Premium, export a group&rsquo;s expenses to a CSV file from
 <strong>Settings</strong>. You can also correct anything by editing it, and delete
 any of it. Google Analytics records aren&rsquo;t linked to your account, so
 we can&rsquo;t look them up for you. You can stop any more being counted at any
 time in Settings. On
-either plan, if you&rsquo;d rather ask for a copy or a correction by email, write to
+either plan, if you&rsquo;d rather ask for a copy or a correction by email, or to see anything else we keep, write to
 <a href="mailto:support@keteputea.com">support@keteputea.com</a>.</p>
 
 <h2>Children</h2>
