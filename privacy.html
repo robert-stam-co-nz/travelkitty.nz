@@ -37,7 +37,7 @@
 <body>
 
 <h1>Privacy policy</h1>
-<p class="updated"><a href="/">Kete</a> · last updated 24 December 2026</p>
+<p class="updated"><a href="/">Kete</a> · last updated 26 December 2026</p>
 
 <p>Kete is a shared expense app. You keep track of shared
 costs, on your own or with other people, and Kete works out who owes
@@ -58,9 +58,9 @@ bank connection through Akahu, we keep what you import; see
 <a href="#banks">Connecting your own bank through Akahu</a>. If you scan a
 receipt and say yes when Kete asks, we send the photo of it to be read; see
 <a href="#receipts">Scanning a receipt</a>.</p>
-<p>If you say yes to sharing how you use the app, Kete also sends some
-counts to Google Analytics; see <a href="#analytics">Counting how the app is
-used</a>.</p>
+<p>If you say yes to sharing crash reports and usage data, Kete also sends
+Google crash reports and some counts; see <a href="#crashes">Firebase
+Crashlytics</a> and <a href="#analytics">Counting how the app is used</a>.</p>
 
 <table>
   <tr><th>Data</th><th>Why</th></tr>
@@ -74,22 +74,22 @@ used</a>.</p>
   <tr><td>Place photos</td><td>Optional. Only if you take or attach one. On Free, it stays on your phone and nobody else sees it. On Premium, it&rsquo;s uploaded and shared with everyone in the group.</td></tr>
   <tr><td>Receipts</td><td>Optional. Only if you scan one. The image is private to you. Items read from it can be saved on the expense, where the group sees them. Kete does that itself when they add up to the receipt total.</td></tr>
   <tr><td>Receipt scan count</td><td>How many receipts you&rsquo;ve scanned, so we can apply your allowance. We also keep a fingerprint of each recent image, so scanning the same receipt twice counts once. The fingerprint can&rsquo;t be turned back into the image.</td></tr>
-  <tr><td>Expense locations</td><td>Optional. Only if you pin one on the map. Stored as coordinates and, where there is one, a place name.</td></tr>
+  <tr><td>Expense locations</td><td>Optional. Only if you pin one on the map or pick one from place search. For a pin you drop, we store its coordinates and, where there is one, a name. For a place you searched for, we store Google&rsquo;s ID for it and what you typed as its name. Google&rsquo;s position for it is kept separately, for up to 30 days at a time.</td></tr>
   <tr><td>Place search count</td><td>Premium only. How many places you&rsquo;ve picked from place search this month, so we can apply the monthly allowance. It&rsquo;s just a number for each month: not what you searched for, and not where.</td></tr>
-  <tr><td>Top-ups and settlements</td><td>Amounts, notes and dates you enter to adjust or settle a group&rsquo;s balance.</td></tr>
+  <tr><td>Money in and settlements</td><td>Amounts, notes and dates you enter to record money in or settle up.</td></tr>
   <tr><td>Join requests</td><td>When you request to join a group with an invite link, the group&rsquo;s owner sees your name and email address, so they can check it&rsquo;s you. We delete both from the request as soon as it&rsquo;s approved, declined or cancelled. If nobody answers, we delete them after about 30 days.</td></tr>
   <tr><td>Blocked people</td><td>If a group&rsquo;s owner blocks you from asking to join it, we keep your name on that group&rsquo;s blocked list, which only the owner sees. It goes when they unblock you, or when the group or your account is deleted.</td></tr>
   <tr><td>Reports</td><td>If you report something, we keep who sent it, who it&rsquo;s about, the reason, your note, and a copy of the words you reported. Only we can see reports.</td></tr>
   <tr><td>Kete&rsquo;s rules</td><td>The date you agreed to <a href="/rules">Kete&rsquo;s rules</a>.</td></tr>
   <tr><td>Photo check count</td><td>How many of your photos were checked today, so nobody can overload the check. It&rsquo;s just a number.</td></tr>
-  <tr><td>Notifications</td><td>So Kete can tell your phone when a recurring expense is added or stops. We keep an ID that Firebase makes for Kete on your phone, linked to your account, with whether it&rsquo;s Android or iPhone, whether notifications are allowed, and when it was last updated. We keep this even if you haven&rsquo;t allowed them. We remove it when you sign out or delete your account. If you sign out with no signal, we remove it when you next sign in on that phone with signal. If an ID isn&rsquo;t updated for 270 days, we stop sending to it.</td></tr>
+  <tr><td>Notifications</td><td>So Kete can tell you when a recurring expense is added or stops. We keep a note of the group, the expense&rsquo;s name, which of the two happened and when, so Kete can mark that group. We delete it once you&rsquo;ve seen it in Kete, or after about 30 days if you haven&rsquo;t. We also keep an ID that Firebase makes for Kete on your phone, linked to your account, with whether it&rsquo;s Android or iPhone, whether notifications are allowed, and when it was last updated. We keep this even if you haven&rsquo;t allowed them. We remove it when you sign out or delete your account. If you sign out with no signal, we remove it when you next sign in on that phone with signal. If an ID isn&rsquo;t updated for 270 days, we stop sending to it.</td></tr>
 </table>
 
 <p>Kete does <strong>not</strong> collect your contacts, your
 device&rsquo;s location in the background, your browsing, or advertising
 identifiers. There&rsquo;s no advertising software built into it, and we
-don&rsquo;t sell or share anything for marketing. It does have optional
-analytics, which stay off unless you say yes; see
+don&rsquo;t sell or share anything for marketing. Crash reports
+and analytics stay off unless you say yes; see
 <a href="#analytics">Counting how the app is used</a>.</p>
 
 <h2>Your location</h2>
@@ -104,8 +104,10 @@ first whether to send what you type to Google, and you can change your answer
 any time in <strong>Settings → Privacy</strong>. If you say yes, then when you type a name Kete sends what you typed to Google, along with where you are at that
 moment, so Google can suggest places near you. If it doesn&rsquo;t know where
 you are, it sends the point the map is showing instead. See
-<a href="#places">Google Places</a> below. Nothing is sent if you just tap the
-map, and nothing is sent on the Free plan.</p>
+<a href="#places">Google Places</a> below. Tapping the map to drop a pin doesn&rsquo;t send
+Google anything you typed, and there&rsquo;s no place search on the Free plan.
+Opening a group&rsquo;s map can ask Google about places somebody found
+earlier. <a href="#places">Google Places</a> explains that too.</p>
 
 <h2>Who else can see it</h2>
 <p>The people in the same group. That&rsquo;s the point of Kete. Once
@@ -156,22 +158,23 @@ there. See &ldquo;Other services Kete uses&rdquo; below.</p>
 
 <h2>Other services Kete uses</h2>
 <ul>
-  <li><strong>Google Maps</strong>: Google Maps draws the maps. When you open one, it contacts Google to fetch the map. That means Google sees your device&rsquo;s IP address and which part of the world you&rsquo;re looking at, and it receives information about that use under its own <a href="https://policies.google.com/privacy">privacy policy</a>. On iPhone, the maps also tell Google how they&rsquo;re used and whether they crash, whatever you answered about Google Analytics. No account details, expense amounts or group details are sent. Google&rsquo;s own &ldquo;show my location&rdquo; layer is turned off in Kete, so Google Maps isn&rsquo;t given where you are. The <strong>Use my current location</strong> button asks your phone instead. That position stays on your phone unless you save the pin or search for a place by name (next item).</li>
-  <li id="places"><strong>Google Places</strong>: only on Premium, only if you say yes when Kete asks, and only when you type in <em>Place name</em> while pinning an expense. What you type is sent to Google with where you are, or the point the map is showing, so Google can suggest places nearby. When you pick one, Kete asks Google exactly where it is. Google receives this under its own <a href="https://policies.google.com/privacy">privacy policy</a>. No account details, expense amounts or group details are sent.</li>
+  <li><strong>Google Maps</strong>: Google Maps draws the maps. When you open one, it contacts Google to fetch the map. That means Google sees your device&rsquo;s IP address and which part of the world you&rsquo;re looking at, and it receives information about that use under its own <a href="https://policies.google.com/privacy">privacy policy</a>. On iPhone, the maps also tell Google how they&rsquo;re used and whether they crash, whatever you answered about sharing crash reports and usage data. No account details, expense amounts or group details are sent. Google&rsquo;s own &ldquo;show my location&rdquo; layer is turned off in Kete, so Google Maps isn&rsquo;t given where you are. The <strong>Use my current location</strong> button asks your phone instead. That position stays on your phone unless you save the pin or search for a place by name (next item).</li>
+  <li id="places"><strong>Google Places</strong>: searching is Premium only, happens only if you say yes when Kete asks, and only when you type in <em>Place name</em> while pinning an expense. What you type is sent to Google with where you are, or the point the map is showing, so Google can suggest places nearby. When you pick one, Kete asks Google exactly where it is. Google receives this under its own <a href="https://policies.google.com/privacy">privacy policy</a>. No account details, expense amounts or group details are sent. We keep that position on our server for up to 30 days. After that, if someone in the group opens the group&rsquo;s map, our server sends Google the place&rsquo;s ID to ask again. That happens on either plan, whatever you answered about place search. Only the ID goes: nothing about you or your group.</li>
   <li><strong>Exchange rates</strong>: when an expense is in a different currency from the group&rsquo;s, Kete gets a rate from a public exchange-rate service. The request holds only the currency codes: no personal details and no amounts.</li>
   <li><strong>Akahu</strong>: only if you set it up yourself. Akahu is a New Zealand service that links apps to banks. See <a href="#banks">Connecting your own bank through Akahu</a> below.</li>
   <li><strong>Google Cloud (Gemini)</strong>: for two things only. When you scan a receipt, on either plan, and say yes when Kete asks, the photo of it is sent to be read; see <a href="#receipts">Scanning a receipt</a> below. When you import transactions through Akahu on Premium, and you say yes when Kete asks, your bank&rsquo;s description of each payment is sent so we can work out what kind of business each one is; see <a href="#categorising">Sorting imported transactions</a> below. Each section sets out what is sent and what isn&rsquo;t.</li>
   <li id="photo-check"><strong>Google Cloud Vision</strong>: before a place photo, a group&rsquo;s cover or a profile picture is shared, we send it through our server to Google, which looks for nudity and violence. If it finds some, the photo isn&rsquo;t shared, and stays on your phone. Receipts aren&rsquo;t sent for this check, and neither are photos that stay on your phone. Only the photo goes: not your name, or which group it&rsquo;s for. Google processes it in memory, doesn&rsquo;t save it, and doesn&rsquo;t use it to train its models. It may be checked outside the United States. If the check isn&rsquo;t working, the photo is shared without it.</li>
-  <li><strong>Firebase Crashlytics</strong>: when Kete crashes or hits an error it couldn&rsquo;t handle, it sends a report so we can find and fix the problem. The report holds the technical details of what went wrong: where in the code it failed (the stack trace), the type of device, the version of Android or iOS and of Kete, and how long it had been running. It also carries an installation ID, which the app makes itself. It isn&rsquo;t your account, your email address or anything you typed. <strong>Your groups, expenses, amounts, photos and pinned locations aren&rsquo;t in a crash report.</strong> Reports are sent automatically, and for now there&rsquo;s no way to turn them off inside the app. If you&rsquo;d rather not send them, that&rsquo;s a reason not to install it, and one we&rsquo;d like to hear about at the address above.</li>
+  <li id="crashes"><strong>Firebase Crashlytics</strong>: off unless you say yes. If you do, and Kete crashes or hits an error it couldn&rsquo;t handle, it sends a report so we can find and fix the problem. The report holds the technical details of what went wrong: where in the code it failed (the stack trace), the type of device, the version of Android or iOS and of Kete, and how long it had been running. It also carries an installation ID, which the app makes itself. It isn&rsquo;t your account, your email address or anything you typed. <strong>Your groups, expenses, amounts, photos and pinned locations aren&rsquo;t in a crash report.</strong> You can change your answer any time in <strong>Settings → Privacy → Share crash reports and usage data</strong>.</li>
   <li><strong>Firebase Cloud Messaging</strong>: Google&rsquo;s service that delivers Kete&rsquo;s notifications. On an iPhone, it passes them to Apple&rsquo;s push service to deliver. A notification holds the expense&rsquo;s description (or its category, if it has none) and the group&rsquo;s name. If a recurring expense stops because someone left the group, it names them too. It also carries codes Kete uses to open the right expense when you tap it. Kete doesn&rsquo;t add amounts or email addresses. Notifications may be processed outside the United States.</li>
   <li><strong>Google Analytics for Firebase</strong>: off unless you say yes. If you do, Kete sends Google counts of what&rsquo;s done in the app, never your name, email address or what&rsquo;s in your groups; see <a href="#analytics">Counting how the app is used</a>.</li>
 </ul>
 
 <h2 id="analytics">Counting how the app is used (Google Analytics)</h2>
 <p>This is off unless you say yes. Kete asks once, on My groups, and
-asks again if you reinstall it or move to a new phone. You can change your
-answer any time in <strong>Settings → Share usage data to help improve
-Kete</strong>.</p>
+asks again if you reinstall it. It asks again on a new phone too, unless you
+restore an iPhone backup, which brings your old answer with it. You can change your
+answer any time in <strong>Settings → Privacy → Share crash reports and
+usage data</strong>. The same answer covers crash reports.</p>
 
 <p>If you say yes, Kete tells Google when you do certain things in the
 app: create a group, add an expense, share or open an invite link, ask to join a
@@ -417,11 +420,12 @@ use. Going back to the Free plan is no reason to delete anybody&rsquo;s record
 of a group.</p>
 
 <h2>Deleting your account and data</h2>
-<p>In the app, go to <strong>Settings → Profile → Delete account</strong>. This
+<p>In the app, go to <strong>Settings → your name → Delete account</strong>. This
 permanently removes:</p>
 <ul>
   <li>your profile, including your picture;</li>
   <li>the notification ID for each of your phones;</li>
+  <li>our notes of recurring expenses you haven&rsquo;t seen yet;</li>
   <li>your custom categories;</li>
   <li>your place search count and your receipt scan count;</li>
   <li>your receipt images;</li>
@@ -431,9 +435,9 @@ permanently removes:</p>
 </ul>
 <p>Groups someone else owns are left alone. You&rsquo;re removed from them, and
 the expenses you added to them stay, because the group&rsquo;s balances
-wouldn&rsquo;t add up without them. Photos you shared on those expenses stay
-too. If you don&rsquo;t want that, remove the photos from those expenses before
-you delete your account. In an archived group, the owner has to unarchive it
+wouldn&rsquo;t add up without them. The photos you added there are deleted. The
+exception is any you added with a version of Kete from before the iPhone app:
+those stay, so remove them from the expenses before you delete your account. In an archived group, the owner has to unarchive it
 first.</p>
 <p>Deleting your account also removes the Premium status on your account. The record of the purchase,
 and its link to your account, are kept until the subscription ends, then
