@@ -96,10 +96,10 @@ Crashlytics</a> and <a href="#analytics">Counting how the app is used</a>.</p>
 </table>
 
 <p>Kete does <strong>not</strong> collect your contacts, your
-device&rsquo;s location in the background, your browsing, or advertising
+device&rsquo;s location in the background, your browsing history, or advertising
 identifiers. There&rsquo;s no advertising software built into it, and we
 don&rsquo;t sell or share anything for marketing. Crash reports
-and analytics stay off unless you say yes; see
+and the app&rsquo;s analytics stay off unless you say yes; see
 <a href="#analytics">Counting how the app is used</a>.</p>
 
 <h2>Your location</h2>
@@ -141,9 +141,10 @@ outside New Zealand.</strong></p>
 given one region when it&rsquo;s created, and that can&rsquo;t be changed
 afterwards. We chose this one as the closest compromise for people across the
 Americas and Europe.</p>
-<p>Google Analytics is the exception, if you say yes. Google keeps those counts
+<p>Google Analytics is one exception, if you say yes. Google keeps those counts
 in its own data centres, and we can&rsquo;t choose where, so they may be
-outside the United States.</p>
+outside the United States. Visits to this website are another; see
+<a href="#website">Cloudflare and GitHub</a>.</p>
 <p>If you sign in at <a href="https://view.keteputea.com">view.keteputea.com</a>,
 your browser also keeps a copy of the groups you&rsquo;re in, and the expenses
 of any you open. Signing out
@@ -178,6 +179,7 @@ there. See &ldquo;Other services Kete uses&rdquo; below.</p>
   <li><strong>Firebase Cloud Messaging</strong>: Google&rsquo;s service that delivers Kete&rsquo;s notifications. On an iPhone, it passes them to Apple&rsquo;s push service to deliver. A notification holds the group&rsquo;s name and what happened, which can include the name of the person it&rsquo;s about and the expense&rsquo;s description (or its category, if it has none). It also carries codes Kete uses to open the right place when you tap it. Kete doesn&rsquo;t add amounts or email addresses. Notifications may be processed outside the United States.</li>
   <li><strong>Google Cloud Tasks</strong>: when someone adds, changes or deletes an expense you&rsquo;re in, this holds the notification back for one to three minutes, so that several changes made close together can arrive as one. It&rsquo;s given only the codes for your account and the group, and when to run.</li>
   <li><strong>Google Analytics for Firebase</strong>: off unless you say yes. If you do, Kete sends Google counts of what&rsquo;s done in the app, never your name, email address or what&rsquo;s in your groups; see <a href="#analytics">Counting how the app is used</a>.</li>
+  <li id="website"><strong>Cloudflare and GitHub</strong>: for this website, keteputea.com, not the app or view.keteputea.com. GitHub hosts the pages and Cloudflare delivers them, so both see your IP address when you visit and can keep it in their security records. We can see some of Cloudflare&rsquo;s, for about a month. Cloudflare also counts visits for us, with Cloudflare Web Analytics: the page you opened, the site that led you there, your country, your type of device, browser and operating system, and how fast the page loaded. The counts are totals. We can look back at them for six months, and they aren&rsquo;t linked to your Kete account. Cloudflare says it doesn&rsquo;t use cookies to count visits, or your IP address to recognise you. All of this may be processed outside the United States.</li>
 </ul>
 
 <h2 id="analytics">Counting how the app is used (Google Analytics)</h2>
